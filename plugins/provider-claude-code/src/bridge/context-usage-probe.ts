@@ -86,7 +86,7 @@ export async function readIsolatedClaudeContextUsage(args: {
       if (server && server.status !== "pending") return null;
       await delay(25, undefined, { signal: args.signal });
     }
-    return await session.getContextUsage();
+    return await session.getContextUsage({ detail: "summary" });
   } finally {
     args.signal.removeEventListener("abort", close);
     close();

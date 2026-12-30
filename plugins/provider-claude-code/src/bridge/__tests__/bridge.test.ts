@@ -1313,7 +1313,9 @@ describe("bridge", () => {
       await bridge.flushWork();
       expect(reports).toHaveLength(2);
       expect(reports[0].close).toHaveBeenCalledOnce();
-      expect(reports[1].getContextUsage).toHaveBeenCalledOnce();
+      expect(reports[1].getContextUsage).toHaveBeenCalledExactlyOnceWith({
+        detail: "summary",
+      });
       const reportOptions = contextQueryMock.mock.calls[1][0].options;
       expect(reportOptions).toMatchObject({
         resume: expect.any(String),
